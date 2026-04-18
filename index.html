@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App</title>
+
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        body {
+            width: auto 100%;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.822), rgb(255, 255, 255), rgb(141, 79, 255));
+            height:614px;
+            background-repeat: no-repeat;
+        }
+
+        .todo-app {
+            width: 500px;
+            margin-top: 150px;
+            background-color: rgb(255, 255, 255);
+            border: 3px solid black;
+            padding: 70px 30px 70px;
+            border-radius: 10px;
+        }
+
+        .todo-app h2 {
+            color: rgb(255, 96, 123);
+            user-select: none;
+        }
+
+        .todo-app h2 img {
+            width: 40px;
+            margin-left: 10px;
+        }
+
+        .todo-app .row input {
+            height: 50px;
+            width: 300px;
+            border-radius: 30px;
+            border: 2px solid black;
+            background-color: pink;
+            margin-top: 25px;
+            margin-left: 60px;
+            color: crimson;
+            padding-left: 30px;
+            padding-right: 90px;
+            padding-bottom: 5px;
+            font-size: 20px;
+        }
+
+        .todo-app .row button {
+            height: 50px;
+            width: 80px;
+            margin-top: 25px;
+            margin-left: -80px;
+            border-radius: 30px;
+            border: 2px solid black;
+            background-color: rgb(255, 192, 239);
+            transition: .5s;
+            cursor: pointer;
+        }
+
+        .todo-app .row button:hover {
+            background-color: rgb(141, 79, 255);
+            color: white;
+        }
+
+        .flex1 {
+            display: flex;
+        }
+
+        ul li {
+            font-size: 17px;
+            color: rgb(0, 0, 0);
+            list-style: none;
+            cursor: pointer;
+            margin-top: 20px;
+            padding-left: 40px;
+            padding-right: 50px;
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            text-align: left;
+            border-radius: 8px;
+        }
+
+
+
+        ul li::before {
+            content: '';
+            position: absolute;
+            height: 28px;
+            width: 28px;
+            margin-left: -35px;
+            margin-top: -2px;
+            border-radius: 50%;
+            background-image: url(https://www.transparentpng.com/thumb/circle-png/n7wq5b-circle-transparent-background.png);
+            background-size: cover;
+            background-position: center;
+        }
+
+        ul li.checked {
+            color: gray;
+            text-decoration: line-through;
+        }
+
+        ul li.checked::before {
+            background-image: url(https://static.vecteezy.com/system/resources/thumbnails/014/455/871/small/green-check-mark-icon-on-transparent-background-free-png.png);
+        }
+
+        ul li span {
+            position: absolute;
+            right: 0;
+            top: 5px;
+            width: 40px;
+            height: 40px;
+            font-size: 22px;
+            color: #555;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+        }
+
+        ul li span:hover {
+            background: #dbe7ff;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <center>
+
+
+            <div class="todo-app">
+
+                <h2>To-Do List <img src="https://cdn-icons-png.freepik.com/512/6194/6194029.png">
+                </h2>
+
+                <div class="row">
+
+                    <div class="flex1">
+
+                        <input type="text" id="input-box" placeholder="Add Your Task . . . .">
+
+                        <button onclick="addTask()">ADD</button>
+
+                    </div>
+
+
+                </div>
+
+                <ul id="list-container"></ul>
+
+            </div>
+
+        </center>
+
+    </div>
+
+    <script>
+
+        const inputBox = document.getElementById("input-box");
+        const listContainer = document.getElementById("list-container");
+
+        function addTask() {
+            if (inputBox.value === '') {
+                alert("YOU MUST WRITE SOMETHING !...")
+            }
+
+            else {
+                let li = document.createElement("li");
+                li.innerHTML = inputBox.value;
+                listContainer.appendChild(li);
+                let span = document.createElement("span")
+                span.innerHTML = "\u00d7";
+                li.appendChild(span);
+            }
+
+            inputBox.value = " ";
+            saveData();
+        }
+
+        listContainer.addEventListener("click", function (e) {
+            if (e.target.tagName === "LI") {
+                e.target.classList.toggle("checked");
+                saveData();
+            }
+
+            else if (e.target.tagName === "SPAN") {
+                e.target.parentElement.remove();
+                saveData();
+            }
+        }
+            , false);
+
+        function saveData() {
+            localStorage.setItem("data", listContainer.innerHTML);
+        }
+
+        function showTask() {
+            listContainer.innerHTML = localStorage.getItem("data");
+        }
+        showTask();
+
+    </script>
+
+</body>
+
+</html>
